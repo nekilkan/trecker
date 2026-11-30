@@ -1,0 +1,1568 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#7c5cff" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <title>Плюсы · Минусы · Ссоры</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #0e1016;
+      --panel: #161922;
+      --panel2: #1d212c;
+      --line: #2a2f3d;
+      --text: #e9ecf3;
+      --muted: #8b93a7;
+      --accent: #7c5cff;
+      --accent2: #ff4d8d;
+      --blue: #4f8cff;
+      --green: #2ecc71;
+      --green-d: #1f8f4d;
+      --red: #ff5c5c;
+      --red-d: #b3261e;
+      --qred: #8a2f3c;
+      --tile-plus: #13261c;
+      --tile-minus: #2a1418;
+      --tile-quar: #2a1d12;
+      --tile-score: #131d2e;
+      --banner: #221a33;
+      --row-plus: #15271d;
+      --row-minus: #271417;
+      --row-quar: #271c12;
+      --row-ex: #14161d;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background-color: #0e1016;
+      color: #e9ecf3;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      min-height: 100vh;
+      min-height: 100dvh;
+      overflow-x: hidden;
+    }
+
+    body {
+      display: flex;
+      flex-direction: column;
+      padding-bottom: env(safe-area-inset-bottom, 0px);
+    }
+
+    /* Шапка с точным градиентом из оригинала + iOS safe-area */
+    .app-header {
+      background: linear-gradient(90deg, #ff4d8d 0%, #7c5cff 50%, #4f8cff 100%);
+      border-bottom: 4px solid #7c5cff;
+      padding-top: calc(14px + env(safe-area-inset-top, 0px));
+    }
+
+    /* Сброс нативного оформления iOS для инпутов, селектов и кнопок */
+    input, select, textarea, button {
+      -webkit-appearance: none;
+      appearance: none;
+      font-family: inherit;
+    }
+
+    .dark-input {
+      background-color: #1d212c;
+      color: #e9ecf3;
+      border: 1px solid #2a2f3d;
+      font-size: 16px; /* Защита от авто-зума iOS Safari при фокусе */
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    @media (min-width: 860px) {
+      .dark-input {
+        font-size: 14px;
+      }
+    }
+
+    .dark-input:focus {
+      outline: none;
+      border-color: #7c5cff;
+      box-shadow: 0 0 0 2px rgba(124, 92, 255, 0.25);
+    }
+
+    .dark-input::placeholder {
+      color: #8b93a7;
+    }
+
+    /* Кастомная стрелка для select в iOS/WebKit */
+    select.dark-input {
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%238b93a7' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E");
+      background-repeat: no-repeat;
+      background-position: right 10px center;
+      background-size: 15px;
+      padding-right: 32px;
+    }
+
+    /* Кнопки из BTN_SPECS с гарантированной областью нажатия >= 44px */
+    .btn {
+      min-height: 44px;
+      border: none;
+      border-radius: 12px;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      cursor: pointer;
+      user-select: none;
+      touch-action: manipulation;
+      transition: background-color 0.12s ease, transform 0.06s ease, opacity 0.15s ease;
+    }
+
+    .btn:active {
+      transform: scale(0.985);
+    }
+
+    .btn-sm {
+      min-height: 38px;
+      border: none;
+      border-radius: 10px;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      cursor: pointer;
+      user-select: none;
+      touch-action: manipulation;
+      transition: background-color 0.12s ease, transform 0.06s ease;
+    }
+
+    .btn-sm:active {
+      transform: scale(0.97);
+    }
+
+    .btn-primary { background-color: #7c5cff; color: #ffffff; }
+    .btn-primary:hover { background-color: #9a7dff; }
+    .btn-primary:active { background-color: #6a4de0; }
+
+    .btn-plus { background-color: #1f8f4d; color: #ffffff; }
+    .btn-plus:hover { background-color: #27a35d; }
+    .btn-plus:active { background-color: #176f3c; }
+
+    .btn-minus { background-color: #b3261e; color: #ffffff; }
+    .btn-minus:hover { background-color: #d63a32; }
+    .btn-minus:active { background-color: #8f1d18; }
+
+    .btn-quarrel { background-color: #8a2f3c; color: #ffffff; }
+    .btn-quarrel:hover { background-color: #a83a49; }
+    .btn-quarrel:active { background-color: #6e2430; }
+
+    .btn-heart { background-color: #ff4d8d; color: #ffffff; }
+    .btn-heart:hover { background-color: #ff6ba0; }
+    .btn-heart:active { background-color: #d63a76; }
+
+    .btn-neutral {
+      background-color: #1d212c;
+      color: #e9ecf3;
+      border: 1px solid #2a2f3d;
+    }
+    .btn-neutral:hover { background-color: #262b38; }
+    .btn-neutral:active { background-color: #11141c; }
+
+    .btn-delete { background-color: #3a1d22; color: #ffb3b3; }
+    .btn-delete:hover { background-color: #4d2730; }
+    .btn-delete:active { background-color: #2a1418; }
+
+    /* Строки десктопных таблиц */
+    .guy-row { background-color: #1d212c; transition: background-color 0.12s ease; }
+    .guy-row:hover { background-color: #252a38; }
+    .guy-row.is-ex { background-color: #14161d; color: #8b93a7; }
+    .guy-row.is-ex:hover { background-color: #1b1e28; }
+    .guy-row.selected { background-color: #7c5cff !important; color: #ffffff !important; }
+    .guy-row.selected .muted-cell { color: rgba(255, 255, 255, 0.9) !important; }
+
+    .mark-row { transition: background-color 0.12s ease; }
+    .mark-row.kind-plus { background-color: #15271d; }
+    .mark-row.kind-minus { background-color: #271417; }
+    .mark-row.kind-quarrel { background-color: #271c12; }
+    .mark-row:hover { filter: brightness(1.12); }
+    .mark-row.selected { background-color: #7c5cff !important; color: #ffffff !important; filter: none; }
+
+    /* Мобильные карточки отметок */
+    .mark-card {
+      border-radius: 14px;
+      border: 1px solid rgba(255, 255, 255, 0.07);
+    }
+    .mark-card.kind-plus { background-color: #15271d; border-color: rgba(46, 204, 113, 0.25); }
+    .mark-card.kind-minus { background-color: #271417; border-color: rgba(255, 92, 92, 0.25); }
+    .mark-card.kind-quarrel { background-color: #271c12; border-color: rgba(255, 159, 67, 0.28); }
+
+    /* Скроллбары */
+    ::-webkit-scrollbar { width: 7px; height: 7px; }
+    ::-webkit-scrollbar-track { background: #161922; }
+    ::-webkit-scrollbar-thumb { background: #2e3446; border-radius: 6px; }
+
+    /* Адаптив: >= 860px две колонки, < 860px двухэкранный режим для iPhone */
+    @media (min-width: 860px) {
+      .desktop-layout {
+        flex-direction: row !important;
+        align-items: stretch;
+      }
+      .desktop-left {
+        display: flex !important;
+        width: 390px !important;
+        flex-shrink: 0 !important;
+        height: calc(100vh - 118px);
+      }
+      .desktop-right {
+        display: flex !important;
+        flex: 1 1 0% !important;
+        height: calc(100vh - 118px);
+      }
+      .mobile-only { display: none !important; }
+    }
+
+    @media (max-width: 859px) {
+      .desktop-only { display: none !important; }
+      body.view-list .mobile-screen-list { display: flex !important; }
+      body.view-list .mobile-screen-detail { display: none !important; }
+      body.view-detail .mobile-screen-list { display: none !important; }
+      body.view-detail .mobile-screen-detail { display: flex !important; }
+    }
+
+    @keyframes slideUpSheet {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes fadeInScale {
+      from { opacity: 0; transform: scale(0.96); }
+      to { opacity: 1; transform: scale(1); }
+    }
+    .modal-card { animation: fadeInScale 0.14s ease-out; }
+    @media (max-width: 639px) {
+      .modal-card {
+        animation: slideUpSheet 0.18s ease-out;
+        padding-bottom: calc(20px + env(safe-area-inset-bottom, 0px));
+      }
+    }
+  </style>
+</head>
+<body class="view-list" style="background-color:#0e1016;color:#e9ecf3;">
+
+  <!-- Баннер-подсказка, если файл открыт в ограниченном предпросмотре iOS без JS -->
+  <noscript>
+    <div style="background:#b3261e;color:#fff;padding:14px 16px;font-size:14px;font-weight:600;text-align:center;">
+      ⚠️ Этот предпросмотр отключает JavaScript. Нажми кнопку «Поделиться» (квадрат со стрелкой) → «Открыть в Safari», чтобы приложение заработало.
+    </div>
+  </noscript>
+
+  <!-- Шапка с градиентом -->
+  <header class="app-header px-4 sm:px-7 pb-3.5 sm:pb-4 shadow-lg" style="background:linear-gradient(90deg,#ff4d8d 0%,#7c5cff 50%,#4f8cff 100%);">
+    <div class="max-w-[1440px] mx-auto flex items-center justify-between gap-2">
+      <div class="min-w-0">
+        <h1 class="text-lg sm:text-2xl font-extrabold text-white tracking-tight flex items-center gap-2 truncate" style="margin:0;color:#fff;">
+          <span>💘</span>
+          <span class="truncate">Плюсы · Минусы · Ссоры</span>
+        </h1>
+        <p class="text-[11px] sm:text-sm text-[#f1e8ff] mt-0.5 truncate" style="margin:2px 0 0 0;color:#f1e8ff;">
+          трекер отношений · локальная база · работает офлайн
+        </p>
+      </div>
+      <button id="headerBackupBtn" type="button" class="mobile-only shrink-0 bg-white/15 hover:bg-white/25 active:bg-white/30 text-white rounded-xl px-3 py-2 text-xs font-semibold flex items-center gap-1.5 min-h-[40px]" style="border:none;color:#fff;">
+        <span>💾</span>
+        <span>Бэкап</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- Основной контейнер -->
+  <main class="desktop-layout flex-1 w-full max-w-[1440px] mx-auto p-2.5 sm:p-4 flex flex-col gap-3.5">
+
+    <!-- ЭКРАН 1 (iPhone) / ЛЕВАЯ КОЛОНКА (ПК): МОИ ПАРНИ -->
+    <aside class="desktop-left mobile-screen-list w-full bg-[#161922] rounded-2xl p-3.5 flex flex-col border border-[#222634] flex-1">
+      <div class="flex items-center justify-between mb-2.5">
+        <div class="text-[11px] font-bold tracking-wider uppercase text-[#8b93a7]">
+          МОИ ПАРНИ
+        </div>
+        <div id="guysTotalBadge" class="text-[11px] text-[#8b93a7]"></div>
+      </div>
+
+      <!-- Поиск и добавление парня -->
+      <div class="flex gap-2 mb-3">
+        <div class="relative flex-1">
+          <input
+            id="searchInput"
+            type="text"
+            placeholder="Поиск по имени..."
+            class="dark-input w-full rounded-xl px-3.5 py-2.5 pr-9 min-h-[44px]"
+          />
+          <button
+            id="clearSearchBtn"
+            type="button"
+            title="Очистить поиск"
+            style="display:none;"
+            class="absolute right-2 top-1/2 -translate-y-1/2 text-[#8b93a7] hover:text-white w-8 h-8 items-center justify-center text-sm bg-transparent border-0"
+          >✕</button>
+        </div>
+        <button id="addGuyBtn" type="button" class="btn btn-primary px-4 py-2.5 text-sm shrink-0">
+          <span>+</span>
+          <span>Парень</span>
+        </button>
+      </div>
+
+      <!-- Список парней -->
+      <div class="flex-1 overflow-auto rounded-xl bg-[#1d212c]/60 border border-[#242937] min-h-[240px]">
+        <!-- Десктопная таблица -->
+        <table class="desktop-only w-full text-left border-collapse text-sm">
+          <thead class="sticky top-0 z-10 bg-[#161922] text-[#8b93a7] text-[11px] font-bold uppercase tracking-wide border-b border-[#242937]">
+            <tr>
+              <th class="py-2.5 px-3">Имя</th>
+              <th class="py-2.5 px-1.5 text-center">Статус</th>
+              <th class="py-2.5 px-1.5 text-center">+</th>
+              <th class="py-2.5 px-1.5 text-center">−</th>
+              <th class="py-2.5 px-1.5 text-center">😡</th>
+              <th class="py-2.5 px-2.5 text-center">Баланс</th>
+            </tr>
+          </thead>
+          <tbody id="guysTableBody" class="divide-y divide-[#161922]"></tbody>
+        </table>
+
+        <!-- Мобильный список карточек -->
+        <div id="guysMobileList" class="mobile-only flex flex-col divide-y divide-[#242937]"></div>
+      </div>
+
+      <!-- Удалить парня (на десктопе) -->
+      <div class="desktop-only mt-3 pt-1">
+        <button id="deleteGuyBtn" type="button" class="btn btn-delete w-full py-2.5 px-4 text-sm">
+          <span>🗑</span>
+          <span>Удалить парня</span>
+        </button>
+      </div>
+    </aside>
+
+    <!-- ЭКРАН 2 (iPhone) / ПРАВАЯ КОЛОНКА (ПК): ДЕТАЛИ ВЫБРАННОГО ПАРНЯ -->
+    <section class="desktop-right mobile-screen-detail flex-1 bg-[#161922] rounded-2xl p-3.5 sm:p-5 flex flex-col border border-[#222634] overflow-hidden">
+
+      <!-- Мобильная верхняя навигация -->
+      <div class="mobile-only flex items-center justify-between gap-2 pb-3 mb-3 border-b border-[#242937]">
+        <button id="mobileBackBtn" type="button" class="btn btn-neutral px-3.5 py-2 text-sm">
+          <span>←</span>
+          <span>Все парни</span>
+        </button>
+        <button id="mobileDeleteGuyBtn" type="button" class="btn btn-delete px-3.5 py-2 text-sm">
+          <span>🗑</span>
+          <span>Удалить</span>
+        </button>
+      </div>
+
+      <!-- Имя и статус -->
+      <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2.5 mb-3.5">
+        <h2 id="selectedGuyName" class="text-xl sm:text-2xl font-bold text-[#e9ecf3] truncate">
+          ← Выбери парня слева
+        </h2>
+
+        <div id="statusWrapper" class="flex items-center justify-between sm:justify-end gap-2 shrink-0 opacity-50 pointer-events-none bg-[#1d212c] sm:bg-transparent px-3 py-1.5 sm:p-0 rounded-xl border border-[#2a2f3d] sm:border-0">
+          <label for="statusSelect" class="text-sm text-[#8b93a7]">Статус:</label>
+          <select id="statusSelect" class="dark-input rounded-xl px-3 py-1.5 font-medium cursor-pointer min-h-[40px]">
+            <option value="нынешний">нынешний</option>
+            <option value="бывший">бывший</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- 4 плитки статистики -->
+      <div class="grid grid-cols-2 xl:grid-cols-4 gap-2.5 sm:gap-3 mb-3.5">
+        <div class="rounded-xl p-3 sm:p-3.5 bg-[#13261c] border border-[#1d3b2b]">
+          <div class="text-[11px] font-bold tracking-wider uppercase text-[#8b93a7]">ПЛЮСЫ</div>
+          <div id="statPlusCount" class="text-2xl sm:text-3xl font-extrabold text-[#2ecc71] my-0.5">0</div>
+          <div id="statPlusPoints" class="text-xs text-[#8b93a7]">0 баллов</div>
+        </div>
+
+        <div class="rounded-xl p-3 sm:p-3.5 bg-[#2a1418] border border-[#421f26]">
+          <div class="text-[11px] font-bold tracking-wider uppercase text-[#8b93a7]">МИНУСЫ</div>
+          <div id="statMinusCount" class="text-2xl sm:text-3xl font-extrabold text-[#ff5c5c] my-0.5">0</div>
+          <div id="statMinusPoints" class="text-xs text-[#8b93a7]">0 баллов</div>
+        </div>
+
+        <div class="rounded-xl p-3 sm:p-3.5 bg-[#2a1d12] border border-[#452f1d]">
+          <div class="text-[11px] font-bold tracking-wider uppercase text-[#8b93a7]">ССОРЫ</div>
+          <div id="statQuarrelCount" class="text-2xl sm:text-3xl font-extrabold text-[#ff9f43] my-0.5">0</div>
+          <div id="statQuarrelPoints" class="text-xs text-[#8b93a7]">0 баллов</div>
+        </div>
+
+        <div class="rounded-xl p-3 sm:p-3.5 bg-[#131d2e] border border-[#1e2f4d]">
+          <div class="text-[11px] font-bold tracking-wider uppercase text-[#8b93a7]">БАЛАНС</div>
+          <div id="statScore" class="text-2xl sm:text-3xl font-extrabold text-[#4f8cff] my-0.5">0</div>
+          <div class="text-xs text-[#8b93a7] truncate">плюсы − минусы − ссоры</div>
+        </div>
+      </div>
+
+      <!-- Баннер вердикта -->
+      <div class="rounded-xl bg-[#221a33] overflow-hidden flex items-stretch mb-3.5 border border-[#32264b]">
+        <div class="w-1.5 bg-[#7c5cff] shrink-0"></div>
+        <div id="verdictText" class="px-3.5 py-3 text-sm sm:text-[15px] font-bold text-[#e9ecf3] leading-snug">
+          Вердикт появится после оценок
+        </div>
+      </div>
+
+      <!-- Тулбар действий -->
+      <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 mb-3.5">
+        <button id="btnAddPlus" type="button" class="btn btn-plus py-2.5 px-3 text-sm">
+          <span>➕</span>
+          <span>Плюс</span>
+        </button>
+        <button id="btnAddMinus" type="button" class="btn btn-minus py-2.5 px-3 text-sm">
+          <span>➖</span>
+          <span>Минус</span>
+        </button>
+        <button id="btnAddQuarrel" type="button" class="btn btn-quarrel py-2.5 px-3 text-sm">
+          <span>😡</span>
+          <span>Ссора −20</span>
+        </button>
+        <button id="btnNotValued" type="button" class="btn btn-heart py-2.5 px-3 text-sm">
+          <span>💔</span>
+          <span>Не ценной −5</span>
+        </button>
+
+        <button id="btnRepeatMark" type="button" class="desktop-only btn btn-neutral py-2.5 px-3 text-sm">
+          <span>↻</span>
+          <span>Повторить</span>
+        </button>
+        <button id="btnDeleteMark" type="button" class="desktop-only btn btn-delete py-2.5 px-3 text-sm">
+          <span>🗑</span>
+          <span>Удалить отметку</span>
+        </button>
+        <button id="btnBackup" type="button" class="btn btn-neutral py-2.5 px-3 text-sm col-span-2">
+          <span>💾</span>
+          <span>Бэкап (JSON)</span>
+        </button>
+      </div>
+
+      <!-- Фильтр отметок -->
+      <div class="flex items-center justify-between gap-2 mb-2.5">
+        <div class="flex items-center gap-2">
+          <label for="filterSelect" class="text-xs sm:text-sm text-[#8b93a7]">Показывать:</label>
+          <select id="filterSelect" class="dark-input rounded-xl px-3 py-1.5 cursor-pointer min-h-[40px]">
+            <option value="all">Все</option>
+            <option value="plus">Плюсы</option>
+            <option value="minus">Минусы</option>
+            <option value="quarrel">Ссоры</option>
+          </select>
+        </div>
+        <div id="marksCountHint" class="text-xs text-[#8b93a7]"></div>
+      </div>
+
+      <!-- Список отметок -->
+      <div class="flex-1 overflow-auto rounded-xl sm:bg-[#1d212c]/60 sm:border sm:border-[#242937] min-h-[200px]">
+        <!-- Десктопная таблица -->
+        <table class="desktop-only w-full text-left border-collapse text-sm">
+          <thead class="sticky top-0 z-10 bg-[#161922] text-[#8b93a7] text-[11px] font-bold uppercase tracking-wide border-b border-[#242937]">
+            <tr>
+              <th class="py-2.5 px-3 w-28 text-center">Тип</th>
+              <th class="py-2.5 px-3">Действие / описание</th>
+              <th class="py-2.5 px-2.5 w-24 text-center">Повторов</th>
+              <th class="py-2.5 px-2.5 w-24 text-center">Баллы</th>
+              <th class="py-2.5 px-3 w-36 text-center">Когда</th>
+            </tr>
+          </thead>
+          <tbody id="marksTableBody" class="divide-y divide-[#161922]"></tbody>
+        </table>
+
+        <!-- Мобильный список карточек отметок -->
+        <div id="marksMobileList" class="mobile-only flex flex-col gap-2.5 pb-2"></div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Контейнер для всплывающих уведомлений (строго пустой в HTML-потоке) -->
+  <div id="toastContainer" style="position:fixed;bottom:16px;right:16px;z-index:50;display:flex;flex-direction:column;gap:8px;max-width:360px;pointer-events:none;"></div>
+
+  <!-- Универсальное модальное окно: строго hidden + inline display:none, без предзаполненных заголовков -->
+  <div id="modalOverlay" hidden style="display:none;position:fixed;inset:0;z-index:40;background:rgba(0,0,0,0.78);align-items:flex-end;justify-content:center;" class="sm:items-center sm:p-4">
+    <div id="modalCard" class="modal-card bg-[#161922] border-t sm:border border-[#2a2f3d] rounded-t-2xl sm:rounded-2xl w-full max-w-md p-5 shadow-2xl max-h-[90dvh] overflow-y-auto">
+      <div class="w-10 h-1 bg-[#2a2f3d] rounded-full mx-auto mb-3 sm:hidden"></div>
+      <div class="flex items-center justify-between mb-3.5">
+        <h3 id="modalTitle" class="text-lg font-bold text-[#e9ecf3]"></h3>
+        <button id="modalCloseX" type="button" aria-label="Закрыть" class="text-[#8b93a7] hover:text-white text-lg leading-none w-9 h-9 flex items-center justify-center rounded-lg bg-transparent border-0">✕</button>
+      </div>
+      <div id="modalBody" class="space-y-3.5"></div>
+      <div id="modalFooter" class="flex flex-wrap justify-end gap-2.5 mt-5"></div>
+    </div>
+  </div>
+
+  <!-- Скрытый input для импорта JSON (строго hidden + inline display:none) -->
+  <input id="importFileInput" type="file" accept=".json,application/json" hidden style="display:none;" />
+
+  <script>
+    /**
+     * Трекер отношений «Плюсы · Минусы · Ссоры»
+     * Полностью автономное одностраничное веб-приложение с поддержкой iPhone / iOS Safari.
+     */
+    (function () {
+      const STORAGE_KEY = 'guys_pros_cons_v1';
+      const MOBILE_BREAKPOINT = 860;
+
+      // Состояние приложения + резервный флаг памяти (если localStorage заблокирован)
+      let state = {
+        guys: [], // { id, name, status: 'нынешний' | 'бывший', created_at }
+        marks: [] // { id, guy_id, kind: 'plus'|'minus'|'quarrel', text, points, count, unit_points, created_at }
+      };
+      let storageAvailable = true;
+
+      let currentGuyId = null;
+      let selectedMarkId = null;
+      let mobileScreen = 'list'; // 'list' | 'detail'
+      let modalEscapeHandler = null;
+
+      // DOM-ссылки
+      const els = {
+        searchInput: document.getElementById('searchInput'),
+        clearSearchBtn: document.getElementById('clearSearchBtn'),
+        addGuyBtn: document.getElementById('addGuyBtn'),
+        guysTotalBadge: document.getElementById('guysTotalBadge'),
+        guysTableBody: document.getElementById('guysTableBody'),
+        guysMobileList: document.getElementById('guysMobileList'),
+        deleteGuyBtn: document.getElementById('deleteGuyBtn'),
+        mobileBackBtn: document.getElementById('mobileBackBtn'),
+        mobileDeleteGuyBtn: document.getElementById('mobileDeleteGuyBtn'),
+        headerBackupBtn: document.getElementById('headerBackupBtn'),
+
+        selectedGuyName: document.getElementById('selectedGuyName'),
+        statusWrapper: document.getElementById('statusWrapper'),
+        statusSelect: document.getElementById('statusSelect'),
+
+        statPlusCount: document.getElementById('statPlusCount'),
+        statPlusPoints: document.getElementById('statPlusPoints'),
+        statMinusCount: document.getElementById('statMinusCount'),
+        statMinusPoints: document.getElementById('statMinusPoints'),
+        statQuarrelCount: document.getElementById('statQuarrelCount'),
+        statQuarrelPoints: document.getElementById('statQuarrelPoints'),
+        statScore: document.getElementById('statScore'),
+        verdictText: document.getElementById('verdictText'),
+
+        btnAddPlus: document.getElementById('btnAddPlus'),
+        btnAddMinus: document.getElementById('btnAddMinus'),
+        btnAddQuarrel: document.getElementById('btnAddQuarrel'),
+        btnNotValued: document.getElementById('btnNotValued'),
+        btnRepeatMark: document.getElementById('btnRepeatMark'),
+        btnDeleteMark: document.getElementById('btnDeleteMark'),
+        btnBackup: document.getElementById('btnBackup'),
+
+        filterSelect: document.getElementById('filterSelect'),
+        marksCountHint: document.getElementById('marksCountHint'),
+        marksTableBody: document.getElementById('marksTableBody'),
+        marksMobileList: document.getElementById('marksMobileList'),
+
+        toastContainer: document.getElementById('toastContainer'),
+        modalOverlay: document.getElementById('modalOverlay'),
+        modalTitle: document.getElementById('modalTitle'),
+        modalBody: document.getElementById('modalBody'),
+        modalFooter: document.getElementById('modalFooter'),
+        modalCloseX: document.getElementById('modalCloseX'),
+        importFileInput: document.getElementById('importFileInput')
+      };
+
+      // ---------- Переключение мобильных экранов ----------
+
+      function setMobileScreen(screen) {
+        mobileScreen = screen;
+        document.body.classList.remove('view-list', 'view-detail');
+        document.body.classList.add(screen === 'detail' ? 'view-detail' : 'view-list');
+        if (window.innerWidth < MOBILE_BREAKPOINT) {
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+      }
+
+      // ---------- Утилиты форматирования и логики ----------
+
+      function formatScore(score) {
+        if (score > 0) return `+${score}`;
+        if (score < 0) return `${score}`;
+        return '+0';
+      }
+
+      function nowTimestamp() {
+        const d = new Date();
+        const pad = (n) => String(n).padStart(2, '0');
+        return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())} ${pad(d.getHours())}:${pad(d.getMinutes())}`;
+      }
+
+      function nextId(collection) {
+        if (!collection.length) return 1;
+        return Math.max(...collection.map((item) => Number(item.id) || 0)) + 1;
+      }
+
+      // Точная функция вердикта из jjj.py
+      function getVerdict(score, plusCount, minusCount, quarrelCount) {
+        const total = plusCount + minusCount + quarrelCount;
+        if (total === 0) {
+          return 'Нет оценок — добавь первый плюс, минус или ссору 😌';
+        }
+        if (quarrelCount >= 3 && score <= 0) {
+          return '🚩 Слишком много ссор. Это уже тревожно.';
+        }
+        if (score >= 15) {
+          return '👑 Легенда. Плюсов очень много.';
+        }
+        if (score >= 10) {
+          return '🏆 Очень крутой парень.';
+        }
+        if (score >= 6) {
+          return '😍 Хороший баланс, нравится.';
+        }
+        if (score >= 3) {
+          return '🙂 Неплохо, но есть над чем работать.';
+        }
+        if (score > 0) {
+          return '😐 Нормально, но минусы уже заметны.';
+        }
+        if (score === 0) {
+          return '⚖️ Идеальный баланс 50/50.';
+        }
+        if (score >= -3) {
+          return '🤔 Есть над чем подумать.';
+        }
+        if (score >= -10) {
+          return '⚠️ Минусов больше. Осторожно.';
+        }
+        return '🚩 Красные флаги. Лучше не рисковать.';
+      }
+
+      function computeGuyStats(guyId) {
+        let plusCount = 0;
+        let plusPoints = 0;
+        let minusCount = 0;
+        let minusPoints = 0;
+        let quarrelCount = 0;
+        let quarrelPoints = 0;
+
+        for (const m of state.marks) {
+          if (m.guy_id !== guyId) continue;
+          if (m.kind === 'plus') {
+            plusCount += m.count;
+            plusPoints += m.points;
+          } else if (m.kind === 'minus') {
+            minusCount += m.count;
+            minusPoints += m.points;
+          } else if (m.kind === 'quarrel') {
+            quarrelCount += m.count;
+            quarrelPoints += m.points;
+          }
+        }
+
+        const score = plusPoints - minusPoints - quarrelPoints;
+        return {
+          plusCount,
+          plusPoints,
+          minusCount,
+          minusPoints,
+          quarrelCount,
+          quarrelPoints,
+          score
+        };
+      }
+
+      // ---------- Безопасное хранилище (localStorage + fallback в памяти) ----------
+
+      function loadState() {
+        try {
+          const raw = window.localStorage.getItem(STORAGE_KEY);
+          if (!raw) return;
+          const parsed = JSON.parse(raw);
+          if (parsed && Array.isArray(parsed.guys) && Array.isArray(parsed.marks)) {
+            state.guys = parsed.guys;
+            state.marks = parsed.marks;
+          }
+        } catch (err) {
+          storageAvailable = false;
+        }
+      }
+
+      function saveState() {
+        if (!storageAvailable) return;
+        try {
+          window.localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+        } catch (err) {
+          storageAvailable = false;
+          showToast('Браузер ограничил память — данные хранятся в сессии. Сделай JSON-бэкап!', 'warn');
+        }
+      }
+
+      // ---------- Уведомления (вместо alert) ----------
+
+      function showToast(message, type = 'info') {
+        const toast = document.createElement('div');
+        const borders = {
+          info: 'border-[#7c5cff] bg-[#1d212c]',
+          success: 'border-[#2ecc71] bg-[#13261c]',
+          warn: 'border-[#ff9f43] bg-[#2a1d12]',
+          error: 'border-[#ff5c5c] bg-[#2a1418]'
+        };
+        toast.className = `pointer-events-auto border-l-4 ${borders[type] || borders.info} text-[#e9ecf3] px-4 py-3 rounded-xl shadow-2xl text-sm flex items-center justify-between gap-3 transition-opacity duration-200`;
+        toast.innerHTML = `<span>${escapeHtml(message)}</span>`;
+        els.toastContainer.appendChild(toast);
+
+        setTimeout(() => {
+          toast.style.opacity = '0';
+          setTimeout(() => toast.remove(), 220);
+        }, 3200);
+      }
+
+      function escapeHtml(str) {
+        return String(str)
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;');
+      }
+
+      // ---------- Модальные окна (только <div>, display:none -> display:flex) ----------
+
+      function closeModal() {
+        els.modalOverlay.style.display = 'none';
+        els.modalOverlay.setAttribute('hidden', '');
+        els.modalTitle.textContent = '';
+        els.modalBody.innerHTML = '';
+        els.modalFooter.innerHTML = '';
+        if (modalEscapeHandler) {
+          document.removeEventListener('keydown', modalEscapeHandler);
+          modalEscapeHandler = null;
+        }
+      }
+
+      function openModal({ title, bodyHtml, buttons, onOpen }) {
+        closeModal();
+        els.modalTitle.textContent = title;
+        els.modalBody.innerHTML = bodyHtml;
+
+        buttons.forEach((btnSpec) => {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = `btn ${btnSpec.className || 'btn-neutral'} px-4 py-2 text-sm`;
+          btn.textContent = btnSpec.label;
+          btn.addEventListener('click', () => {
+            if (btnSpec.onClick) btnSpec.onClick();
+          });
+          els.modalFooter.appendChild(btn);
+        });
+
+        els.modalOverlay.removeAttribute('hidden');
+        els.modalOverlay.style.display = 'flex';
+
+        modalEscapeHandler = (e) => {
+          if (e.key === 'Escape') {
+            closeModal();
+          }
+        };
+        document.addEventListener('keydown', modalEscapeHandler);
+
+        if (onOpen) onOpen();
+      }
+
+      function openInputDialog({ title, fields, submitLabel = 'OK', submitClass = 'btn-primary', onSubmit }) {
+        const bodyHtml = fields
+          .map((f) => {
+            const inputType = f.type === 'int' ? 'number' : 'text';
+            const inputMode = f.type === 'int' ? 'inputmode="numeric" pattern="[0-9]*"' : '';
+            const minAttr = f.type === 'int' ? 'min="1" step="1"' : '';
+            return `
+              <div>
+                <label for="dlg_${f.key}" class="block text-xs font-medium text-[#8b93a7] mb-1.5">${escapeHtml(f.label)}</label>
+                <input
+                  id="dlg_${f.key}"
+                  type="${inputType}"
+                  ${inputMode}
+                  ${minAttr}
+                  value="${escapeHtml(f.defaultValue ?? '')}"
+                  placeholder="${escapeHtml(f.placeholder ?? '')}"
+                  class="dark-input w-full rounded-xl px-3.5 py-2.5 min-h-[44px]"
+                />
+              </div>
+            `;
+          })
+          .join('');
+
+        const handleConfirm = () => {
+          const result = {};
+          for (const f of fields) {
+            const el = document.getElementById(`dlg_${f.key}`);
+            const rawVal = el.value.trim();
+            if (!rawVal) {
+              showToast(`Поле «${f.label}» не может быть пустым.`, 'warn');
+              el.focus();
+              return;
+            }
+            if (f.type === 'int') {
+              const num = Number(rawVal);
+              if (!Number.isInteger(num) || num <= 0) {
+                showToast(`Поле «${f.label}» должно быть целым числом больше нуля.`, 'error');
+                el.focus();
+                return;
+              }
+              result[f.key] = num;
+            } else {
+              result[f.key] = rawVal;
+            }
+          }
+          closeModal();
+          onSubmit(result);
+        };
+
+        openModal({
+          title,
+          bodyHtml,
+          buttons: [
+            { label: 'Отмена', className: 'btn-neutral', onClick: closeModal },
+            { label: submitLabel, className: submitClass, onClick: handleConfirm }
+          ],
+          onOpen: () => {
+            const firstInput = document.getElementById(`dlg_${fields[0].key}`);
+            if (firstInput) {
+              firstInput.focus();
+              if (firstInput.select) firstInput.select();
+            }
+            fields.forEach((f) => {
+              const el = document.getElementById(`dlg_${f.key}`);
+              el.addEventListener('keydown', (e) => {
+                if (e.key === 'Enter') {
+                  e.preventDefault();
+                  handleConfirm();
+                }
+              });
+            });
+          }
+        });
+      }
+
+      function openConfirmDialog({ title, message, confirmLabel = 'Удалить', confirmClass = 'btn-delete', onConfirm }) {
+        openModal({
+          title,
+          bodyHtml: `<p class="text-sm text-[#e9ecf3] leading-relaxed whitespace-pre-line">${escapeHtml(message)}</p>`,
+          buttons: [
+            { label: 'Отмена', className: 'btn-neutral', onClick: closeModal },
+            {
+              label: confirmLabel,
+              className: confirmClass,
+              onClick: () => {
+                closeModal();
+                onConfirm();
+              }
+            }
+          ],
+          onOpen: () => {
+            const enterHandler = (e) => {
+              if (e.key === 'Enter') {
+                e.preventDefault();
+                document.removeEventListener('keydown', enterHandler);
+                closeModal();
+                onConfirm();
+              }
+            };
+            document.addEventListener('keydown', enterHandler);
+            const prevEsc = modalEscapeHandler;
+            modalEscapeHandler = (e) => {
+              document.removeEventListener('keydown', enterHandler);
+              if (prevEsc) prevEsc(e);
+            };
+          }
+        });
+      }
+
+      // ---------- Рендеринг UI ----------
+
+      function renderGuysList() {
+        const query = els.searchInput.value.trim().toLowerCase();
+        els.clearSearchBtn.style.display = query.length > 0 ? 'flex' : 'none';
+        els.guysTotalBadge.textContent = state.guys.length ? `Всего: ${state.guys.length}` : '';
+
+        const enriched = state.guys
+          .filter((g) => !query || g.name.toLowerCase().includes(query))
+          .map((g) => ({
+            ...g,
+            stats: computeGuyStats(g.id)
+          }));
+
+        // Сортировка 1-в-1 из SQL: нынешний -> бывший -> score DESC -> name ASC
+        enriched.sort((a, b) => {
+          const rankA = a.status === 'нынешний' ? 0 : 1;
+          const rankB = b.status === 'нынешний' ? 0 : 1;
+          if (rankA !== rankB) return rankA - rankB;
+          if (b.stats.score !== a.stats.score) return b.stats.score - a.stats.score;
+          return a.name.localeCompare(b.name, 'ru');
+        });
+
+        els.guysTableBody.innerHTML = '';
+        els.guysMobileList.innerHTML = '';
+
+        if (enriched.length === 0) {
+          const emptyMsg = state.guys.length === 0
+            ? 'Список пуст. Нажми «+ Парень», чтобы начать.'
+            : 'Никого не найдено по запросу.';
+          els.guysTableBody.innerHTML = `
+            <tr>
+              <td colspan="6" class="py-8 px-4 text-center text-xs text-[#8b93a7]">${emptyMsg}</td>
+            </tr>
+          `;
+          els.guysMobileList.innerHTML = `
+            <div class="py-10 px-4 text-center text-sm text-[#8b93a7]">${emptyMsg}</div>
+          `;
+          if (currentGuyId !== null && !state.guys.some((g) => g.id === currentGuyId)) {
+            currentGuyId = null;
+            setMobileScreen('list');
+          }
+          renderGuyDetails();
+          return;
+        }
+
+        let selectedStillVisible = false;
+
+        for (const guy of enriched) {
+          const isSelected = guy.id === currentGuyId;
+          if (isSelected) selectedStillVisible = true;
+
+          // 1. Десктопная строка
+          const tr = document.createElement('tr');
+          tr.className = `guy-row cursor-pointer ${guy.status === 'бывший' ? 'is-ex' : ''} ${isSelected ? 'selected' : ''}`;
+          tr.innerHTML = `
+            <td class="py-2.5 px-3 font-medium truncate max-w-[125px]" title="${escapeHtml(guy.name)}">${escapeHtml(guy.name)}</td>
+            <td class="py-2.5 px-1.5 text-center text-xs muted-cell">${escapeHtml(guy.status)}</td>
+            <td class="py-2.5 px-1.5 text-center text-xs font-semibold text-[#2ecc71] muted-cell">${guy.stats.plusCount}</td>
+            <td class="py-2.5 px-1.5 text-center text-xs font-semibold text-[#ff5c5c] muted-cell">${guy.stats.minusCount}</td>
+            <td class="py-2.5 px-1.5 text-center text-xs font-semibold text-[#ff9f43] muted-cell">${guy.stats.quarrelCount}</td>
+            <td class="py-2.5 px-2.5 text-center text-xs font-bold">${formatScore(guy.stats.score)}</td>
+          `;
+          tr.addEventListener('click', () => selectGuyAndOpen(guy.id));
+          els.guysTableBody.appendChild(tr);
+
+          // 2. Мобильная карточка
+          const card = document.createElement('div');
+          const statusBadgeClass = guy.status === 'нынешний'
+            ? 'bg-[#7c5cff]/20 text-[#b7a6ff] border-[#7c5cff]/40'
+            : 'bg-[#2a2f3d]/60 text-[#8b93a7] border-[#363c4e]';
+          const scoreBadgeColor = guy.stats.score > 0
+            ? 'text-[#2ecc71] bg-[#13261c] border-[#1d3b2b]'
+            : guy.stats.score < 0
+              ? 'text-[#ff5c5c] bg-[#2a1418] border-[#421f26]'
+              : 'text-[#4f8cff] bg-[#131d2e] border-[#1e2f4d]';
+
+          card.className = `p-3.5 flex items-center justify-between gap-3 cursor-pointer active:bg-[#252a38] transition-colors ${guy.status === 'бывший' ? 'bg-[#14161d]/90' : 'bg-[#1d212c]/70'}`;
+          card.innerHTML = `
+            <div class="min-w-0 flex-1">
+              <div class="flex items-center gap-2 mb-1.5">
+                <span class="font-bold text-base text-[#e9ecf3] truncate">${escapeHtml(guy.name)}</span>
+                <span class="text-[11px] font-medium px-2 py-0.5 rounded-full border shrink-0 ${statusBadgeClass}">${escapeHtml(guy.status)}</span>
+              </div>
+              <div class="flex items-center gap-3 text-xs font-semibold">
+                <span class="text-[#2ecc71]">+ ${guy.stats.plusCount}</span>
+                <span class="text-[#ff5c5c]">− ${guy.stats.minusCount}</span>
+                <span class="text-[#ff9f43]">😡 ${guy.stats.quarrelCount}</span>
+              </div>
+            </div>
+            <div class="flex items-center gap-2.5 shrink-0">
+              <div class="px-3 py-1.5 rounded-xl border text-sm font-extrabold ${scoreBadgeColor}">
+                ${formatScore(guy.stats.score)}
+              </div>
+              <span class="text-[#8b93a7] text-lg">›</span>
+            </div>
+          `;
+          card.addEventListener('click', () => selectGuyAndOpen(guy.id));
+          els.guysMobileList.appendChild(card);
+        }
+
+        if (!selectedStillVisible && currentGuyId !== null) {
+          if (!state.guys.some((g) => g.id === currentGuyId)) {
+            currentGuyId = null;
+            selectedMarkId = null;
+            setMobileScreen('list');
+          }
+        }
+        renderGuyDetails();
+      }
+
+      function selectGuyAndOpen(guyId) {
+        if (currentGuyId !== guyId) {
+          currentGuyId = guyId;
+          selectedMarkId = null;
+          renderGuysList();
+        }
+        setMobileScreen('detail');
+      }
+
+      function renderGuyDetails() {
+        const guy = state.guys.find((g) => g.id === currentGuyId);
+
+        if (!guy) {
+          els.selectedGuyName.textContent = '← Выбери парня слева';
+          els.statusWrapper.classList.add('opacity-50', 'pointer-events-none');
+          els.statPlusCount.textContent = '0';
+          els.statPlusPoints.textContent = '0 баллов';
+          els.statMinusCount.textContent = '0';
+          els.statMinusPoints.textContent = '0 баллов';
+          els.statQuarrelCount.textContent = '0';
+          els.statQuarrelPoints.textContent = '0 баллов';
+          els.statScore.textContent = '0';
+          els.verdictText.textContent = 'Вердикт появится после оценок';
+          els.marksCountHint.textContent = '';
+          els.marksTableBody.innerHTML = `
+            <tr>
+              <td colspan="5" class="py-10 px-4 text-center text-xs text-[#8b93a7]">
+                Выбери парня в списке слева, чтобы увидеть и добавить оценки
+              </td>
+            </tr>
+          `;
+          els.marksMobileList.innerHTML = '';
+          return;
+        }
+
+        els.selectedGuyName.textContent = guy.name;
+        els.statusWrapper.classList.remove('opacity-50', 'pointer-events-none');
+        els.statusSelect.value = guy.status;
+
+        const stats = computeGuyStats(guy.id);
+        els.statPlusCount.textContent = String(stats.plusCount);
+        els.statPlusPoints.textContent = `${stats.plusPoints} баллов`;
+        els.statMinusCount.textContent = String(stats.minusCount);
+        els.statMinusPoints.textContent = `${stats.minusPoints} баллов`;
+        els.statQuarrelCount.textContent = String(stats.quarrelCount);
+        els.statQuarrelPoints.textContent = `${stats.quarrelPoints} баллов`;
+        els.statScore.textContent = formatScore(stats.score);
+        els.verdictText.textContent = getVerdict(
+          stats.score,
+          stats.plusCount,
+          stats.minusCount,
+          stats.quarrelCount
+        );
+
+        const filterVal = els.filterSelect.value;
+        const kindOrder = { plus: 0, minus: 1, quarrel: 2 };
+
+        const filteredMarks = state.marks
+          .filter((m) => m.guy_id === guy.id && (filterVal === 'all' || m.kind === filterVal))
+          .sort((a, b) => {
+            if (kindOrder[a.kind] !== kindOrder[b.kind]) {
+              return kindOrder[a.kind] - kindOrder[b.kind];
+            }
+            return b.id - a.id;
+          });
+
+        els.marksCountHint.textContent = filteredMarks.length ? `Записей: ${filteredMarks.length}` : '';
+        els.marksTableBody.innerHTML = '';
+        els.marksMobileList.innerHTML = '';
+
+        if (filteredMarks.length === 0) {
+          els.marksTableBody.innerHTML = `
+            <tr>
+              <td colspan="5" class="py-10 px-4 text-center text-xs text-[#8b93a7]">
+                Нет записей в этой категории
+              </td>
+            </tr>
+          `;
+          els.marksMobileList.innerHTML = `
+            <div class="py-8 px-4 text-center text-xs text-[#8b93a7] bg-[#1d212c]/60 rounded-xl border border-[#242937]">
+              Нет записей в этой категории
+            </div>
+          `;
+          return;
+        }
+
+        for (const m of filteredMarks) {
+          const isSelected = m.id === selectedMarkId;
+
+          let kindBadge = '';
+          let pointsStr = '';
+          let desktopPointsColor = '';
+          let mobilePointsBadge = '';
+
+          if (m.kind === 'plus') {
+            kindBadge = '➕ Плюс';
+            pointsStr = `+${m.points}`;
+            desktopPointsColor = isSelected ? 'text-white' : 'text-[#2ecc71]';
+            mobilePointsBadge = 'text-[#2ecc71] bg-[#0e1d15] border-[#1f422f]';
+          } else if (m.kind === 'minus') {
+            kindBadge = '➖ Минус';
+            pointsStr = `-${m.points}`;
+            desktopPointsColor = isSelected ? 'text-white' : 'text-[#ff5c5c]';
+            mobilePointsBadge = 'text-[#ff5c5c] bg-[#1f0f12] border-[#472128]';
+          } else {
+            kindBadge = '😡 Ссора';
+            pointsStr = `-${m.points}`;
+            desktopPointsColor = isSelected ? 'text-white' : 'text-[#ff9f43]';
+            mobilePointsBadge = 'text-[#ff9f43] bg-[#21160d] border-[#4a321d]';
+          }
+
+          // 1. Десктопная таблица
+          const tr = document.createElement('tr');
+          tr.className = `mark-row kind-${m.kind} cursor-pointer ${isSelected ? 'selected' : ''}`;
+          tr.innerHTML = `
+            <td class="py-2.5 px-3 text-center text-xs font-semibold whitespace-nowrap">${kindBadge}</td>
+            <td class="py-2.5 px-3 text-sm break-words">${escapeHtml(m.text)}</td>
+            <td class="py-2.5 px-2.5 text-center text-xs font-semibold">×${m.count}</td>
+            <td class="py-2.5 px-2.5 text-center text-xs font-bold ${desktopPointsColor}">${pointsStr}</td>
+            <td class="py-2.5 px-3 text-center text-xs opacity-75 whitespace-nowrap">${escapeHtml(m.created_at)}</td>
+          `;
+          tr.addEventListener('click', () => {
+            selectedMarkId = selectedMarkId === m.id ? null : m.id;
+            renderGuyDetails();
+          });
+          els.marksTableBody.appendChild(tr);
+
+          // 2. Мобильная карточка отметки с кнопками ↻ Повторить и 🗑
+          const card = document.createElement('div');
+          card.className = `mark-card kind-${m.kind} p-3 flex flex-col gap-2.5`;
+          card.innerHTML = `
+            <div class="flex items-start justify-between gap-2">
+              <div class="min-w-0 flex-1">
+                <div class="flex items-center gap-1.5 mb-1">
+                  <span class="text-xs font-bold opacity-90">${kindBadge}</span>
+                  <span class="text-[11px] font-bold px-2 py-0.5 rounded-md bg-black/25 text-[#e9ecf3]">×${m.count}</span>
+                </div>
+                <p class="text-sm font-medium text-[#e9ecf3] leading-snug break-words">${escapeHtml(m.text)}</p>
+              </div>
+              <div class="px-2.5 py-1 rounded-lg border text-xs font-extrabold shrink-0 ${mobilePointsBadge}">
+                ${pointsStr}
+              </div>
+            </div>
+            <div class="flex items-center justify-between gap-2 pt-2 border-t border-white/10">
+              <span class="text-[11px] text-[#8b93a7]">${escapeHtml(m.created_at)}</span>
+              <div class="flex items-center gap-2">
+                <button type="button" data-action="repeat" class="btn-sm btn-neutral px-3 py-1.5 text-xs">
+                  <span>↻</span>
+                  <span>Повторить</span>
+                </button>
+                <button type="button" data-action="delete" class="btn-sm btn-delete px-3 py-1.5 text-xs" aria-label="Удалить">
+                  <span>🗑</span>
+                </button>
+              </div>
+            </div>
+          `;
+
+          card.querySelector('[data-action="repeat"]').addEventListener('click', (e) => {
+            e.stopPropagation();
+            repeatMarkById(m.id);
+          });
+          card.querySelector('[data-action="delete"]').addEventListener('click', (e) => {
+            e.stopPropagation();
+            deleteMarkById(m.id);
+          });
+
+          els.marksMobileList.appendChild(card);
+        }
+      }
+
+      // ---------- Бизнес-действия ----------
+
+      function addGuy() {
+        openInputDialog({
+          title: 'Новый парень',
+          fields: [{ label: 'Имя', key: 'name', type: 'text', placeholder: 'Например: Саша' }],
+          submitLabel: 'Добавить',
+          onSubmit: ({ name }) => {
+            const exists = state.guys.some(
+              (g) => g.name.toLowerCase() === name.toLowerCase()
+            );
+            if (exists) {
+              showToast(`Парень «${name}» уже существует.`, 'warn');
+              return;
+            }
+            const newGuy = {
+              id: nextId(state.guys),
+              name,
+              status: 'нынешний',
+              created_at: nowTimestamp()
+            };
+            state.guys.push(newGuy);
+            saveState();
+            currentGuyId = newGuy.id;
+            selectedMarkId = null;
+            renderGuysList();
+            setMobileScreen('detail');
+            showToast(`Добавлен: ${name}`, 'success');
+          }
+        });
+      }
+
+      function changeGuyStatus() {
+        if (currentGuyId === null) return;
+        const guy = state.guys.find((g) => g.id === currentGuyId);
+        if (!guy) return;
+        const newStatus = els.statusSelect.value;
+        if (newStatus !== 'нынешний' && newStatus !== 'бывший') return;
+        guy.status = newStatus;
+        saveState();
+        renderGuysList();
+      }
+
+      function deleteGuy() {
+        if (currentGuyId === null) {
+          showToast('Выбери парня, которого хочешь удалить.', 'info');
+          return;
+        }
+        const guy = state.guys.find((g) => g.id === currentGuyId);
+        if (!guy) return;
+
+        openConfirmDialog({
+          title: 'Удалить парня?',
+          message: `Точно удалить «${guy.name}» и все его плюсы/минусы/ссоры?\nЭто нельзя отменить.`,
+          confirmLabel: 'Удалить',
+          confirmClass: 'btn-delete',
+          onConfirm: () => {
+            state.guys = state.guys.filter((g) => g.id !== guy.id);
+            state.marks = state.marks.filter((m) => m.guy_id !== guy.id);
+            saveState();
+            currentGuyId = null;
+            selectedMarkId = null;
+            setMobileScreen('list');
+            renderGuysList();
+            showToast(`«${guy.name}» удалён.`, 'info');
+          }
+        });
+      }
+
+      function upsertMark(kind, text, unitPoints, repeat) {
+        if (currentGuyId === null) return;
+        const cleanText = text.trim();
+        if (!cleanText || unitPoints <= 0 || repeat <= 0) return;
+
+        const delta = unitPoints * repeat;
+        const existing = state.marks.find(
+          (m) =>
+            m.guy_id === currentGuyId &&
+            m.kind === kind &&
+            m.text.toLowerCase() === cleanText.toLowerCase()
+        );
+
+        if (existing) {
+          existing.points += delta;
+          existing.count += repeat;
+          existing.unit_points = unitPoints;
+          selectedMarkId = existing.id;
+        } else {
+          const created = {
+            id: nextId(state.marks),
+            guy_id: currentGuyId,
+            kind,
+            text: cleanText,
+            points: delta,
+            count: repeat,
+            unit_points: unitPoints,
+            created_at: nowTimestamp()
+          };
+          state.marks.push(created);
+          selectedMarkId = created.id;
+        }
+
+        saveState();
+        renderGuysList();
+      }
+
+      function openAddMarkDialog(kind) {
+        if (currentGuyId === null) {
+          showToast('Сначала выбери парня в списке слева.', 'info');
+          return;
+        }
+
+        const config = {
+          plus: {
+            title: 'Добавить плюс',
+            defaultPoints: 1,
+            btnClass: 'btn-plus',
+            placeholder: 'Например: подарил цветы без повода'
+          },
+          minus: {
+            title: 'Добавить минус',
+            defaultPoints: 1,
+            btnClass: 'btn-minus',
+            placeholder: 'Например: опоздал и не предупредил'
+          },
+          quarrel: {
+            title: 'Ссора из-за его поведения (−20 по умолчанию)',
+            defaultPoints: 20,
+            btnClass: 'btn-quarrel',
+            placeholder: 'Причина ссоры'
+          }
+        }[kind];
+
+        openInputDialog({
+          title: config.title,
+          submitLabel: 'Добавить',
+          submitClass: config.btnClass,
+          fields: [
+            { label: 'Что записать / описание?', key: 'text', type: 'text', placeholder: config.placeholder },
+            { label: 'Вес одного действия', key: 'points', type: 'int', defaultValue: config.defaultPoints },
+            { label: 'Сколько раз добавить', key: 'repeat', type: 'int', defaultValue: 1 }
+          ],
+          onSubmit: ({ text, points, repeat }) => {
+            upsertMark(kind, text, points, repeat);
+            showToast('Запись сохранена!', 'success');
+          }
+        });
+      }
+
+      function addNotValuedMark() {
+        if (currentGuyId === null) {
+          showToast('Сначала выбери парня в списке слева.', 'info');
+          return;
+        }
+        upsertMark('minus', 'не почувствовала себя ценной', 5, 1);
+        showToast('Добавлено: «не почувствовала себя ценной» (−5)', 'warn');
+      }
+
+      function repeatMarkById(markId) {
+        if (currentGuyId === null) {
+          showToast('Сначала выбери парня в списке слева.', 'info');
+          return;
+        }
+        const mark = state.marks.find((m) => m.id === markId && m.guy_id === currentGuyId);
+        if (!mark) {
+          showToast('Выбранная отметка не найдена.', 'error');
+          return;
+        }
+
+        openInputDialog({
+          title: 'Повторить отметку',
+          submitLabel: 'Добавить повторы',
+          submitClass: 'btn-primary',
+          fields: [
+            {
+              label: `Сколько раз добавить «${mark.text}» (по ${mark.unit_points} б.)?`,
+              key: 'repeat',
+              type: 'int',
+              defaultValue: 1
+            }
+          ],
+          onSubmit: ({ repeat }) => {
+            mark.count += repeat;
+            mark.points += mark.unit_points * repeat;
+            saveState();
+            renderGuysList();
+            showToast(`Добавлено повторов: ×${repeat}`, 'success');
+          }
+        });
+      }
+
+      function repeatSelectedMark() {
+        if (currentGuyId === null) {
+          showToast('Сначала выбери парня в списке слева.', 'info');
+          return;
+        }
+        if (selectedMarkId === null) {
+          showToast('Выбери отметку в таблице ниже, которую хочешь повторить.', 'info');
+          return;
+        }
+        repeatMarkById(selectedMarkId);
+      }
+
+      function deleteMarkById(markId) {
+        if (currentGuyId === null) return;
+        const mark = state.marks.find((m) => m.id === markId && m.guy_id === currentGuyId);
+        if (!mark) return;
+
+        openConfirmDialog({
+          title: 'Удалить отметку?',
+          message: `Точно удалить действие «${mark.text}» и все баллы по нему?`,
+          confirmLabel: 'Удалить',
+          confirmClass: 'btn-delete',
+          onConfirm: () => {
+            state.marks = state.marks.filter((m) => m.id !== mark.id);
+            if (selectedMarkId === mark.id) {
+              selectedMarkId = null;
+            }
+            saveState();
+            renderGuysList();
+            showToast('Отметка удалена.', 'info');
+          }
+        });
+      }
+
+      function deleteSelectedMark() {
+        if (currentGuyId === null) {
+          showToast('Сначала выбери парня в списке слева.', 'info');
+          return;
+        }
+        if (selectedMarkId === null) {
+          showToast('Выбери отметку в таблице, которую хочешь удалить.', 'info');
+          return;
+        }
+        deleteMarkById(selectedMarkId);
+      }
+
+      // ---------- Экспорт / Импорт JSON (файлом + вставкой текста для iOS) ----------
+
+      function openBackupDialog() {
+        openModal({
+          title: '💾 Экспорт и импорт базы',
+          bodyHtml: `
+            <p class="text-sm text-[#8b93a7] leading-relaxed">
+              Данные хранятся локально в браузере. Ты можешь скачать файл JSON, скопировать его или восстановить базу.
+            </p>
+            <div class="bg-[#1d212c] border border-[#2a2f3d] rounded-xl p-3 text-xs text-[#e9ecf3] flex justify-between">
+              <span>Парней в базе: <b>${state.guys.length}</b></span>
+              <span>Всего записей: <b>${state.marks.length}</b></span>
+            </div>
+          `,
+          buttons: [
+            { label: 'Закрыть', className: 'btn-neutral', onClick: closeModal },
+            {
+              label: '📋 Вставить JSON',
+              className: 'btn-neutral',
+              onClick: () => openPasteJsonDialog()
+            },
+            {
+              label: '📂 Файл JSON',
+              className: 'btn-neutral',
+              onClick: () => {
+                closeModal();
+                els.importFileInput.value = '';
+                els.importFileInput.click();
+              }
+            },
+            {
+              label: '⬇ Скачать JSON',
+              className: 'btn-primary',
+              onClick: () => {
+                exportJsonBackup();
+                closeModal();
+              }
+            }
+          ]
+        });
+      }
+
+      function openPasteJsonDialog() {
+        openModal({
+          title: '📋 Вставить резервную копию JSON',
+          bodyHtml: `
+            <p class="text-xs text-[#8b93a7]">Вставь сюда содержимое ранее сохранённого JSON-бэкапа:</p>
+            <textarea id="pasteJsonArea" rows="6" placeholder='{"guys":[...],"marks":[...]}' class="dark-input w-full rounded-xl p-3 text-xs font-mono"></textarea>
+          `,
+          buttons: [
+            { label: 'Отмена', className: 'btn-neutral', onClick: closeModal },
+            {
+              label: 'Восстановить',
+              className: 'btn-primary',
+              onClick: () => {
+                const raw = document.getElementById('pasteJsonArea').value.trim();
+                if (!raw) {
+                  showToast('Вставь текст JSON.', 'warn');
+                  return;
+                }
+                applyParsedBackup(raw);
+              }
+            }
+          ],
+          onOpen: () => {
+            const area = document.getElementById('pasteJsonArea');
+            if (area) area.focus();
+          }
+        });
+      }
+
+      function applyParsedBackup(rawJson) {
+        try {
+          const parsed = JSON.parse(rawJson);
+          if (!parsed || !Array.isArray(parsed.guys) || !Array.isArray(parsed.marks)) {
+            showToast('Неверный формат резервной копии.', 'error');
+            return;
+          }
+          openConfirmDialog({
+            title: 'Заменить текущую базу?',
+            message: `В бэкапе найдено парней: ${parsed.guys.length}, отметок: ${parsed.marks.length}.\nТекущие данные будут заменены.`,
+            confirmLabel: 'Импортировать',
+            confirmClass: 'btn-primary',
+            onConfirm: () => {
+              state.guys = parsed.guys;
+              state.marks = parsed.marks;
+              currentGuyId = state.guys.length ? state.guys[0].id : null;
+              selectedMarkId = null;
+              saveState();
+              renderGuysList();
+              showToast('База успешно восстановлена!', 'success');
+            }
+          });
+        } catch (err) {
+          showToast('Не удалось прочитать JSON.', 'error');
+        }
+      }
+
+      function exportJsonBackup() {
+        const payload = {
+          app: 'guys_pros_cons_web',
+          exported_at: new Date().toISOString(),
+          guys: state.guys,
+          marks: state.marks
+        };
+        const jsonStr = JSON.stringify(payload, null, 2);
+        const blob = new Blob([jsonStr], { type: 'application/json' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        const dateStr = new Date().toISOString().slice(0, 10);
+        a.href = url;
+        a.download = `guys_pros_cons_backup_${dateStr}.json`;
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        URL.revokeObjectURL(url);
+        showToast('Резервная копия JSON скачана.', 'success');
+      }
+
+      function handleImportFile(event) {
+        const file = event.target.files && event.target.files[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = (e) => applyParsedBackup(e.target.result);
+        reader.readAsText(file, 'utf-8');
+      }
+
+      // ---------- Привязка событий ----------
+
+      function bindEvents() {
+        els.searchInput.addEventListener('input', () => renderGuysList());
+        els.clearSearchBtn.addEventListener('click', () => {
+          els.searchInput.value = '';
+          renderGuysList();
+          els.searchInput.focus();
+        });
+
+        els.addGuyBtn.addEventListener('click', addGuy);
+        els.deleteGuyBtn.addEventListener('click', deleteGuy);
+        els.mobileDeleteGuyBtn.addEventListener('click', deleteGuy);
+        els.mobileBackBtn.addEventListener('click', () => setMobileScreen('list'));
+        els.headerBackupBtn.addEventListener('click', openBackupDialog);
+        els.statusSelect.addEventListener('change', changeGuyStatus);
+
+        els.btnAddPlus.addEventListener('click', () => openAddMarkDialog('plus'));
+        els.btnAddMinus.addEventListener('click', () => openAddMarkDialog('minus'));
+        els.btnAddQuarrel.addEventListener('click', () => openAddMarkDialog('quarrel'));
+        els.btnNotValued.addEventListener('click', addNotValuedMark);
+
+        els.btnRepeatMark.addEventListener('click', repeatSelectedMark);
+        els.btnDeleteMark.addEventListener('click', deleteSelectedMark);
+        els.btnBackup.addEventListener('click', openBackupDialog);
+
+        els.filterSelect.addEventListener('change', () => {
+          selectedMarkId = null;
+          renderGuyDetails();
+        });
+
+        els.modalCloseX.addEventListener('click', closeModal);
+        els.modalOverlay.addEventListener('click', (e) => {
+          if (e.target === els.modalOverlay) closeModal();
+        });
+
+        els.importFileInput.addEventListener('change', handleImportFile);
+      }
+
+      // ---------- Инициализация ----------
+      loadState();
+      bindEvents();
+      setMobileScreen('list');
+      renderGuysList();
+    })();
+  </script>
+</body>
+</html>
