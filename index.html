@@ -1,0 +1,1090 @@
+DOCTYPE html>
+<ht<!ml lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <title>Наш дневник — тёплый трекер для двоих</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Nunito:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #f6efe6;
+      --paper: #fffcf7;
+      --paper-alt: #f9f2e7;
+      --ink: #3c2f2f;
+      --muted: #84726a;
+      --border: #e4d5c3;
+      --terracotta: #d4725c;
+      --rose: #d97b8b;
+      --sage: #5c8d6e;
+      --sage-bg: #eef6f0;
+      --amber: #c9863c;
+      --amber-bg: #fdf5e8;
+      --crimson: #b54d57;
+      --crimson-bg: #fbeff0;
+      --tape: rgba(235, 211, 174, 0.72);
+      --shadow: 0 6px 20px rgba(84, 62, 46, 0.08);
+    }
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    body {
+      margin: 0;
+      background-color: var(--bg);
+      background-image:
+        radial-gradient(#dfd1be 1px, transparent 1px),
+        radial-gradient(#e7dccb 1px, var(--bg) 1px);
+      background-size: 26px 26px;
+      background-position: 0 0, 13px 13px;
+      color: var(--ink);
+      font-family: 'Nunito', -apple-system, BlinkMacSystemFont, sans-serif;
+      padding-bottom: calc(86px + env(safe-area-inset-bottom));
+    }
+    .handwritten {
+      font-family: 'Caveat', cursive;
+      letter-spacing: 0.01em;
+    }
+    header {
+      background: var(--paper);
+      border-bottom: 2px dashed var(--border);
+      padding: calc(16px + env(safe-area-inset-top)) 16px 16px;
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      box-shadow: 0 4px 14px rgba(84, 62, 46, 0.05);
+    }
+    .header-inner {
+      max-width: 1080px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    h1 {
+      margin: 0;
+      font-family: 'Caveat', cursive;
+      font-size: 32px;
+      font-weight: 700;
+      color: var(--ink);
+      line-height: 1;
+    }
+    .sub {
+      margin-top: 3px;
+      font-size: 13px;
+      color: var(--muted);
+      font-weight: 600;
+    }
+    .header-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+    .chip-btn {
+      background: var(--paper-alt);
+      color: var(--ink);
+      border: 1.5px solid var(--border);
+      border-radius: 999px;
+      padding: 7px 13px;
+      font-size: 13px;
+      font-weight: 700;
+      font-family: inherit;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      box-shadow: 0 2px 6px rgba(84, 62, 46, 0.04);
+    }
+    .chip-btn:active { transform: scale(0.97); }
+    .container {
+      max-width: 1080px;
+      margin: 18px auto 0;
+      padding: 0 14px;
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 18px;
+    }
+    @media (min-width: 900px) {
+      .container {
+        grid-template-columns: 350px 1fr;
+        align-items: start;
+      }
+    }
+    .sheet {
+      background: var(--paper);
+      border: 1.5px solid var(--border);
+      border-radius: 22px;
+      padding: 18px 16px;
+      box-shadow: var(--shadow);
+      position: relative;
+    }
+    .sheet::before {
+      content: "";
+      position: absolute;
+      top: -9px;
+      left: 50%;
+      transform: translateX(-50%) rotate(-1.5deg);
+      width: 78px;
+      height: 18px;
+      background: var(--tape);
+      border-left: 1px dashed rgba(160, 130, 95, 0.35);
+      border-right: 1px dashed rgba(160, 130, 95, 0.35);
+      border-radius: 2px;
+    }
+    .sec-label {
+      font-size: 12px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--muted);
+      margin-bottom: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .polaroids {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+    .polaroid {
+      background: #fff;
+      border: 1.5px solid var(--border);
+      border-radius: 14px;
+      padding: 12px 10px 14px;
+      text-align: center;
+      box-shadow: 0 4px 12px rgba(84, 62, 46, 0.06);
+      cursor: pointer;
+      transition: transform 0.15s, border-color 0.15s;
+    }
+    .polaroid:nth-child(1) { transform: rotate(-1.2deg); }
+    .polaroid:nth-child(2) { transform: rotate(1.2deg); }
+    .polaroid.active {
+      border-color: var(--terracotta);
+      background: #fffaf4;
+      transform: rotate(0deg) scale(1.02);
+    }
+    .avatar-circle {
+      width: 46px;
+      height: 46px;
+      border-radius: 50%;
+      margin: 0 auto 6px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 22px;
+      background: var(--paper-alt);
+      border: 1.5px dashed var(--border);
+    }
+    .p-name {
+      font-weight: 800;
+      font-size: 15px;
+      color: var(--ink);
+    }
+    .p-score {
+      font-family: 'Caveat', cursive;
+      font-size: 32px;
+      font-weight: 700;
+      color: var(--terracotta);
+      line-height: 1.05;
+      margin: 2px 0;
+    }
+    .p-meta {
+      font-size: 11px;
+      color: var(--muted);
+      font-weight: 700;
+    }
+    .note-banner {
+      background: #fdf6ec;
+      border: 1.5px dashed #dfc49f;
+      border-radius: 16px;
+      padding: 12px 14px;
+      font-size: 14px;
+      font-weight: 700;
+      color: #5b4538;
+      margin-bottom: 14px;
+      line-height: 1.4;
+    }
+    .action-stickers {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 9px;
+      margin-bottom: 14px;
+    }
+    @media (min-width: 600px) {
+      .action-stickers { grid-template-columns: repeat(4, 1fr); }
+    }
+    .sticker-btn {
+      border: 1.5px solid transparent;
+      border-radius: 15px;
+      min-height: 48px;
+      padding: 10px 10px;
+      font-size: 13px;
+      font-weight: 800;
+      font-family: inherit;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      box-shadow: 0 3px 8px rgba(84, 62, 46, 0.06);
+      transition: transform 0.12s;
+    }
+    .sticker-btn:active { transform: scale(0.96); }
+    .st-plus { background: var(--sage-bg); color: var(--sage); border-color: #cde3d3; }
+    .st-minus { background: var(--amber-bg); color: var(--amber); border-color: #edd7b4; }
+    .st-quarrel { background: var(--crimson-bg); color: var(--crimson); border-color: #ecc5c9; }
+    .st-quick { background: #fceef2; color: #c45670; border-color: #f0cad5; }
+    .btn-warm {
+      background: var(--terracotta);
+      color: #fff;
+      border: 0;
+      border-radius: 14px;
+      min-height: 44px;
+      padding: 10px 16px;
+      font-size: 14px;
+      font-weight: 800;
+      font-family: inherit;
+      cursor: pointer;
+    }
+    .btn-ghost {
+      background: var(--paper-alt);
+      color: var(--ink);
+      border: 1.5px solid var(--border);
+      border-radius: 14px;
+      min-height: 44px;
+      padding: 10px 14px;
+      font-size: 14px;
+      font-weight: 700;
+      font-family: inherit;
+      cursor: pointer;
+    }
+    .btn-mini {
+      min-height: 32px;
+      padding: 4px 10px;
+      font-size: 12px;
+      border-radius: 10px;
+    }
+    .tabs-bar {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+      background: var(--paper-alt);
+      border: 1.5px solid var(--border);
+      padding: 5px;
+      border-radius: 15px;
+      margin-bottom: 14px;
+    }
+    .tab-item {
+      border: 0;
+      border-radius: 11px;
+      padding: 9px 6px;
+      background: transparent;
+      color: var(--muted);
+      font-weight: 800;
+      font-size: 13px;
+      font-family: inherit;
+      cursor: pointer;
+    }
+    .tab-item.active {
+      background: var(--paper);
+      color: var(--terracotta);
+      box-shadow: 0 2px 8px rgba(84, 62, 46, 0.08);
+    }
+    select, input {
+      background: var(--paper-alt);
+      color: var(--ink);
+      border: 1.5px solid var(--border);
+      border-radius: 13px;
+      padding: 10px 12px;
+      font-size: 16px;
+      font-family: inherit;
+      font-weight: 600;
+      -webkit-appearance: none;
+    }
+    .filters-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+      margin-bottom: 12px;
+    }
+    /* Календарная сетка месяца */
+    .cal-grid {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      gap: 6px;
+      margin-bottom: 14px;
+    }
+    .cal-head {
+      text-align: center;
+      font-size: 11px;
+      font-weight: 800;
+      color: var(--muted);
+      padding-bottom: 4px;
+    }
+    .cal-day {
+      background: var(--paper-alt);
+      border: 1.5px solid var(--border);
+      border-radius: 12px;
+      min-height: 54px;
+      padding: 5px 4px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      cursor: pointer;
+      transition: 0.12s;
+    }
+    .cal-day.empty {
+      background: transparent;
+      border-color: transparent;
+      cursor: default;
+    }
+    .cal-day.selected {
+      border-color: var(--terracotta);
+      background: #fff6ed;
+      box-shadow: 0 3px 10px rgba(212, 114, 92, 0.18);
+    }
+    .cal-num {
+      font-size: 12px;
+      font-weight: 800;
+      color: var(--ink);
+    }
+    .cal-emoji {
+      font-size: 15px;
+      line-height: 1;
+    }
+    .cal-pts {
+      font-size: 10px;
+      font-weight: 800;
+      color: var(--muted);
+    }
+    /* Карточки записей-воспоминаний */
+    .entries-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .entry-card {
+      border-radius: 16px;
+      padding: 13px 14px;
+      border: 1.5px solid var(--border);
+      background: #fff;
+      position: relative;
+      box-shadow: 0 3px 10px rgba(84, 62, 46, 0.04);
+    }
+    .entry-card.plus { background: var(--sage-bg); border-color: #cfe3d4; }
+    .entry-card.minus { background: var(--amber-bg); border-color: #edd8b7; }
+    .entry-card.quarrel { background: var(--crimson-bg); border-color: #ecc6ca; }
+    .entry-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 5px;
+    }
+    .entry-badge {
+      font-size: 12px;
+      font-weight: 800;
+    }
+    .entry-pts {
+      font-family: 'Caveat', cursive;
+      font-size: 22px;
+      font-weight: 700;
+    }
+    .entry-text {
+      font-size: 15px;
+      font-weight: 700;
+      line-height: 1.4;
+      margin-bottom: 8px;
+    }
+    .entry-foot {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      font-size: 12px;
+      color: var(--muted);
+      font-weight: 600;
+    }
+    .entry-btns {
+      display: flex;
+      gap: 6px;
+    }
+    .summary-tiles {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+    .s-tile {
+      background: var(--paper-alt);
+      border: 1.5px solid var(--border);
+      border-radius: 15px;
+      padding: 12px;
+      text-align: center;
+    }
+    .s-cap {
+      font-size: 11px;
+      font-weight: 800;
+      color: var(--muted);
+      text-transform: uppercase;
+    }
+    .s-val {
+      font-family: 'Caveat', cursive;
+      font-size: 30px;
+      font-weight: 700;
+      color: var(--terracotta);
+      margin-top: 2px;
+    }
+    /* Модальные окна */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(54, 40, 32, 0.55);
+      backdrop-filter: blur(3px);
+      display: none;
+      align-items: flex-end;
+      justify-content: center;
+      z-index: 999;
+      padding: 12px;
+    }
+    @media (min-width: 640px) {
+      .modal-backdrop { align-items: center; }
+    }
+    .modal-box {
+      background: var(--paper);
+      border: 2px solid var(--border);
+      border-radius: 22px;
+      width: 100%;
+      max-width: 480px;
+      max-height: 88vh;
+      overflow-y: auto;
+      padding: 20px 18px;
+      box-shadow: 0 16px 40px rgba(45, 32, 22, 0.22);
+    }
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      margin-bottom: 12px;
+    }
+    .field label {
+      font-size: 12px;
+      color: var(--muted);
+      font-weight: 800;
+    }
+    .modal-actions {
+      display: flex;
+      gap: 8px;
+      justify-content: flex-end;
+      margin-top: 14px;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="header-inner">
+      <div>
+        <h1 id="uiTitle">📖 Наш дневник</h1>
+        <div class="sub" id="uiSubtitle">тёплый трекер поступков и воспоминаний · PostgreSQL</div>
+      </div>
+      <div class="header-actions">
+        <button class="chip-btn" id="btnPairCode">🔑 Код: <span id="uiPairCode">love2026</span></button>
+        <button class="chip-btn" id="btnRenameAll">✏️ Переименовать всё</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- Левая страница дневника: Полароиды партнёров и сводка месяца -->
+    <section class="sheet">
+      <div class="sec-label">
+        <span>Наши карточки</span>
+        <span id="uiStatusText" style="color:var(--terracotta)">вместе и с теплом</span>
+      </div>
+
+      <div class="polaroids">
+        <div class="polaroid active" id="cardA">
+          <div class="avatar-circle">🌷</div>
+          <div class="p-name" id="nameA">Партнёр 1</div>
+          <div class="p-score" id="scoreA">0</div>
+          <div class="p-meta" id="metaA">+0 / −0 / 💔 0</div>
+        </div>
+        <div class="polaroid" id="cardB">
+          <div class="avatar-circle">🧸</div>
+          <div class="p-name" id="nameB">Партнёр 2</div>
+          <div class="p-score" id="scoreB">0</div>
+          <div class="p-meta" id="metaB">+0 / −0 / 💔 0</div>
+        </div>
+      </div>
+
+      <div style="margin-top:16px">
+        <div class="sec-label">Кто сейчас делает запись</div>
+        <select id="authorSelect" style="width:100%">
+          <option value="A">Записывает: Партнёр 1</option>
+          <option value="B">Записывает: Партнёр 2</option>
+        </select>
+      </div>
+
+      <div style="margin-top:16px">
+        <div class="sec-label">Страница месяца</div>
+        <input type="month" id="monthPicker" style="width:100%; margin-bottom:10px" />
+        <div class="summary-tiles">
+          <div class="s-tile">
+            <div class="s-cap" id="mCapA">Месяц · Партнёр 1</div>
+            <div class="s-val" id="mScoreA">0</div>
+          </div>
+          <div class="s-tile">
+            <div class="s-cap" id="mCapB">Месяц · Партнёр 2</div>
+            <div class="s-val" id="mScoreB">0</div>
+          </div>
+        </div>
+        <div class="note-banner" id="monthVerdict" style="margin-bottom:0">
+          Выбери месяц, чтобы увидеть итог ✨
+        </div>
+      </div>
+    </section>
+
+    <!-- Правая страница дневника: Стикеры, календарь дней и лента воспоминаний -->
+    <section class="sheet">
+      <div class="tabs-bar">
+        <button class="tab-item active" data-tab="actions">✨ Записи</button>
+        <button class="tab-item" data-tab="days">🗓 Календарь дней</button>
+        <button class="tab-item" data-tab="month">💌 Итог месяца</button>
+      </div>
+
+      <div class="note-banner" id="pairVerdict">
+        Добавьте первый тёплый поступок или заметку в наш дневник 🌿
+      </div>
+
+      <div class="action-stickers">
+        <button class="sticker-btn st-plus" id="btnAddPlus">🌸 <span id="lblBtnPlus">Тёплый момент</span></button>
+        <button class="sticker-btn st-minus" id="btnAddMinus">🍂 <span id="lblBtnMinus">Обидка</span></button>
+        <button class="sticker-btn st-quarrel" id="btnAddQuarrel">🌧 <span id="lblBtnQuarrel">Ссора</span></button>
+        <button class="sticker-btn st-quick" id="btnAddQuick">💔 <span id="lblBtnQuick">Не ценили</span></button>
+      </div>
+
+      <div id="viewActions">
+        <div class="filters-row">
+          <select id="filterTarget">
+            <option value="ALL">Все записи пары</option>
+            <option value="A">Для Партнёр 1</option>
+            <option value="B">Для Партнёр 2</option>
+          </select>
+          <select id="filterKind">
+            <option value="ALL">Все стикеры</option>
+            <option value="plus">Только тёплые</option>
+            <option value="minus">Только обидки</option>
+            <option value="quarrel">Только ссоры</option>
+          </select>
+          <button class="btn-ghost btn-mini" id="btnClearDayFilter" style="display:none">✕ Сбросить дату</button>
+          <button class="btn-ghost btn-mini" id="btnRefresh">⟳ Обновить</button>
+        </div>
+        <div class="entries-list" id="marksList"></div>
+      </div>
+
+      <div id="viewDays" style="display:none"></div>
+      <div id="viewMonth" style="display:none"></div>
+    </section>
+  </main>
+
+  <!-- Модальное окно добавления/редактирования записи -->
+  <div class="modal-backdrop" id="actionModal">
+    <div class="modal-box">
+      <h3 class="handwritten" id="modalActionTitle" style="margin:0 0 12px; font-size:28px">Новая запись в дневник</h3>
+      <div class="field">
+        <label>Чей поступок отмечаем</label>
+        <select id="inTargetSide"></select>
+      </div>
+      <div class="field">
+        <label>Что произошло (воспоминание / поступок)</label>
+        <input type="text" id="inText" placeholder="Например: принёс тёплый чай / обнял без повода" />
+      </div>
+      <div class="field">
+        <label>Баллы за 1 раз</label>
+        <input type="number" id="inPoints" min="1" value="1" />
+      </div>
+      <div class="field">
+        <label>Сколько раз повторилось</label>
+        <input type="number" id="inRepeat" min="1" value="1" />
+      </div>
+      <div class="field">
+        <label>Дата события</label>
+        <input type="date" id="inDate" />
+      </div>
+      <div class="modal-actions">
+        <button class="btn-ghost" id="btnCancelAction">Отмена</button>
+        <button class="btn-warm" id="btnSaveAction">Вклеить в дневник</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Модальное окно «Переименовать всё» -->
+  <div class="modal-backdrop" id="renameModal">
+    <div class="modal-box">
+      <h3 class="handwritten" style="margin:0 0 12px; font-size:28px">✏️ Переименовать всё в дневнике</h3>
+      <div class="field"><label>Заголовок дневника</label><input type="text" id="renTitle" /></div>
+      <div class="field"><label>Подзаголовок</label><input type="text" id="renSubtitle" /></div>
+      <div class="field"><label>Статус пары</label><input type="text" id="renStatus" /></div>
+      <div class="field"><label>Имя партнёра A</label><input type="text" id="renNameA" /></div>
+      <div class="field"><label>Имя партнёра B</label><input type="text" id="renNameB" /></div>
+      <div class="field"><label>Название плюсов</label><input type="text" id="renPlus" /></div>
+      <div class="field"><label>Название минусов</label><input type="text" id="renMinus" /></div>
+      <div class="field"><label>Название ссор</label><input type="text" id="renQuarrel" /></div>
+      <div class="field"><label>Штраф за ссору по умолчанию</label><input type="number" id="renQuarrelPts" min="1" /></div>
+      <div class="field"><label>Название быстрой кнопки</label><input type="text" id="renQuick" /></div>
+      <div class="field"><label>Текст быстрой кнопки</label><input type="text" id="renQuickText" /></div>
+      <div class="field"><label>Штраф быстрой кнопки</label><input type="number" id="renQuickPts" min="1" /></div>
+      <div class="modal-actions">
+        <button class="btn-ghost" id="btnCancelRename">Отмена</button>
+        <button class="btn-warm" id="btnSaveRename">Сохранить для двоих</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const API_BASE = window.location.origin.startsWith("http") ? "" : "http://localhost:8000";
+    let pairCode = localStorage.getItem("couple_pair_code") || "love2026";
+    let selectedDayFilter = null;
+    let state = {
+      pair: {
+        app_title: "📖 Наш дневник",
+        app_subtitle: "тёплый трекер поступков и воспоминаний · PostgreSQL",
+        status_text: "вместе и с теплом",
+        partner_a_name: "Партнёр 1",
+        partner_b_name: "Партнёр 2",
+        label_plus: "Тёплый момент",
+        label_minus: "Обидка",
+        label_quarrel: "Ссора",
+        label_quick: "Не ценили",
+        quick_text: "не почувствовала себя ценной",
+        quick_points: 5,
+        quarrel_points: 20
+      },
+      month: new Date().toISOString().slice(0, 7),
+      actions: [],
+      daily_stats: [],
+      month_summary: {}
+    };
+    let currentKind = "plus";
+    let editingActionId = null;
+
+    const todayStr = () => new Date().toISOString().slice(0, 10);
+    const monthStr = () => new Date().toISOString().slice(0, 7);
+
+    document.getElementById("monthPicker").value = monthStr();
+    document.getElementById("uiPairCode").textContent = pairCode;
+
+    async function api(path, opts = {}) {
+      const res = await fetch(API_BASE + path, {
+        headers: { "Content-Type": "application/json" },
+        ...opts
+      });
+      if (!res.ok) throw new Error(await res.text());
+      return res.json();
+    }
+
+    async function loadState() {
+      const m = document.getElementById("monthPicker").value || monthStr();
+      try {
+        const data = await api(`/api/pair/${encodeURIComponent(pairCode)}?month=${m}`);
+        state = data;
+        localStorage.setItem("couple_cache_" + pairCode, JSON.stringify(state));
+      } catch (e) {
+        const cached = localStorage.getItem("couple_cache_" + pairCode);
+        if (cached) state = JSON.parse(cached);
+        state.month = m;
+      }
+      render();
+    }
+
+    function fmtScore(n) {
+      n = Number(n || 0);
+      return n > 0 ? `+${n}` : `${n}`;
+    }
+
+    function render() {
+      const p = state.pair;
+      document.getElementById("uiTitle").textContent = p.app_title;
+      document.getElementById("uiSubtitle").textContent = p.app_subtitle;
+      document.getElementById("uiStatusText").textContent = p.status_text;
+      document.getElementById("nameA").textContent = p.partner_a_name;
+      document.getElementById("nameB").textContent = p.partner_b_name;
+      document.getElementById("lblBtnPlus").textContent = p.label_plus;
+      document.getElementById("lblBtnMinus").textContent = p.label_minus;
+      document.getElementById("lblBtnQuarrel").textContent = `${p.label_quarrel} −${p.quarrel_points}`;
+      document.getElementById("lblBtnQuick").textContent = `${p.label_quick} −${p.quick_points}`;
+
+      const authorSel = document.getElementById("authorSelect");
+      const curAuthor = authorSel.value || "A";
+      authorSel.innerHTML = `
+        <option value="A">Записывает: ${p.partner_a_name}</option>
+        <option value="B">Записывает: ${p.partner_b_name}</option>
+      `;
+      authorSel.value = curAuthor;
+
+      document.getElementById("cardA").classList.toggle("active", curAuthor === "A");
+      document.getElementById("cardB").classList.toggle("active", curAuthor === "B");
+
+      const filterTarget = document.getElementById("filterTarget");
+      const curTarget = filterTarget.value || "ALL";
+      filterTarget.innerHTML = `
+        <option value="ALL">Все записи пары</option>
+        <option value="A">Для ${p.partner_a_name}</option>
+        <option value="B">Для ${p.partner_b_name}</option>
+      `;
+      filterTarget.value = curTarget;
+
+      const calc = (side) => {
+        let plus = 0, minus = 0, q = 0, score = 0;
+        for (const a of state.actions) {
+          if (a.target_side !== side) continue;
+          if (a.kind === "plus") { plus += a.repeat_count; score += a.total_points; }
+          if (a.kind === "minus") { minus += a.repeat_count; score -= a.total_points; }
+          if (a.kind === "quarrel") { q += a.repeat_count; score -= a.total_points; }
+        }
+        return { plus, minus, q, score };
+      };
+
+      const stA = calc("A");
+      const stB = calc("B");
+      document.getElementById("scoreA").textContent = fmtScore(stA.score);
+      document.getElementById("metaA").textContent = `🌸 ${stA.plus} · 🍂 ${stA.minus} · 🌧 ${stA.q}`;
+      document.getElementById("scoreB").textContent = fmtScore(stB.score);
+      document.getElementById("metaB").textContent = `🌸 ${stB.plus} · 🍂 ${stB.minus} · 🌧 ${stB.q}`;
+
+      const totalScore = stA.score + stB.score;
+      document.getElementById("pairVerdict").textContent =
+        state.actions.length === 0
+          ? "Добавьте первый тёплый поступок или заметку в наш дневник 🌿"
+          : `Общее тепло пары: ${fmtScore(totalScore)} (${p.partner_a_name}: ${fmtScore(stA.score)}, ${p.partner_b_name}: ${fmtScore(stB.score)})`;
+
+      const ms = state.month_summary || {};
+      document.getElementById("mCapA").textContent = `Месяц · ${p.partner_a_name}`;
+      document.getElementById("mCapB").textContent = `Месяц · ${p.partner_b_name}`;
+      document.getElementById("mScoreA").textContent = fmtScore(ms.month_score_a || 0);
+      document.getElementById("mScoreB").textContent = fmtScore(ms.month_score_b || 0);
+      document.getElementById("monthVerdict").textContent =
+        `За ${state.month}: тёплых +${ms.total_plus_pts || 0}, обидок −${ms.total_minus_pts || 0}, ссор ${ms.quarrel_events || 0}`;
+
+      renderMarks();
+      renderCalendarDays();
+      renderMonthTab();
+    }
+
+    function renderMarks() {
+      const p = state.pair;
+      const ft = document.getElementById("filterTarget").value;
+      const fk = document.getElementById("filterKind").value;
+      const clearBtn = document.getElementById("btnClearDayFilter");
+      clearBtn.style.display = selectedDayFilter ? "inline-flex" : "none";
+      if (selectedDayFilter) clearBtn.textContent = `✕ Дата: ${selectedDayFilter}`;
+
+      const list = document.getElementById("marksList");
+      const filtered = state.actions.filter(a =>
+        (ft === "ALL" || a.target_side === ft) &&
+        (fk === "ALL" || a.kind === fk) &&
+        (!selectedDayFilter || a.occurred_date === selectedDayFilter)
+      );
+      if (!filtered.length) {
+        list.innerHTML = `<div style="color:var(--muted); padding:16px 4px; text-align:center">На этой странице пока пусто — вклейте первый стикер 🌸</div>`;
+        return;
+      }
+      list.innerHTML = filtered.map(a => {
+        const targetName = a.target_side === "A" ? p.partner_a_name : p.partner_b_name;
+        const authorName = a.author_side === "A" ? p.partner_a_name : p.partner_b_name;
+        const kindTitle = a.kind === "plus" ? `🌸 ${p.label_plus}` : a.kind === "minus" ? `🍂 ${p.label_minus}` : `🌧 ${p.label_quarrel}`;
+        const sign = a.kind === "plus" ? `+${a.total_points}` : `−${a.total_points}`;
+        return `
+          <div class="entry-card ${a.kind}">
+            <div class="entry-top">
+              <span class="entry-badge">${kindTitle} → <b>${targetName}</b></span>
+              <span class="entry-pts">${sign} (×${a.repeat_count})</span>
+            </div>
+            <div class="entry-text">${a.text}</div>
+            <div class="entry-foot">
+              <span>📅 ${a.occurred_date} · записал(а) ${authorName}</span>
+              <div class="entry-btns">
+                <button class="btn-ghost btn-mini" onclick="repeatAct(${a.id})">↻ +1</button>
+                <button class="btn-ghost btn-mini" onclick="openEditAct(${a.id})">✏️</button>
+                <button class="btn-ghost btn-mini" onclick="delAct(${a.id})">🗑</button>
+              </div>
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    function renderCalendarDays() {
+      const p = state.pair;
+      const box = document.getElementById("viewDays");
+      const [yearStr, monStr] = (state.month || monthStr()).split("-");
+      const year = Number(yearStr);
+      const mon = Number(monStr);
+      const firstDay = new Date(year, mon - 1, 1);
+      const daysInMonth = new Date(year, mon, 0).getDate();
+      const startWeekday = (firstDay.getDay() + 6) % 7; // Пн = 0
+
+      const dayMap = {};
+      for (const d of (state.daily_stats || [])) {
+        dayMap[d.day] = d;
+      }
+
+      const weekdays = ["Пн", "Вт", "Ср", "Чт", "Пт", "Сб", "Вс"];
+      let gridHtml = weekdays.map(w => `<div class="cal-head">${w}</div>`).join("");
+      for (let i = 0; i < startWeekday; i++) {
+        gridHtml += `<div class="cal-day empty"></div>`;
+      }
+      for (let day = 1; day <= daysInMonth; day++) {
+        const iso = `${yearStr}-${monStr}-${String(day).padStart(2, "0")}`;
+        const info = dayMap[iso];
+        let emoji = "·";
+        let ptsText = "";
+        if (info) {
+          const sum = Number(info.score_a || 0) + Number(info.score_b || 0);
+          ptsText = fmtScore(sum);
+          if (Number(info.quarrel_cnt || 0) > 0) emoji = "🌧";
+          else if (sum > 0) emoji = "💖";
+          else if (sum < 0) emoji = "🍂";
+          else emoji = "🌿";
+        }
+        const isSel = selectedDayFilter === iso ? "selected" : "";
+        gridHtml += `
+          <div class="cal-day ${isSel}" onclick="selectCalendarDay('${iso}')">
+            <span class="cal-num">${day}</span>
+            <span class="cal-emoji">${emoji}</span>
+            <span class="cal-pts">${ptsText}</span>
+          </div>
+        `;
+      }
+
+      const listCards = (state.daily_stats || []).map(d => `
+        <div class="entry-card" style="margin-bottom:8px; cursor:pointer" onclick="selectCalendarDay('${d.day}')">
+          <div style="display:flex; justify-content:space-between; font-weight:800; margin-bottom:4px">
+            <span>📅 ${d.day}</span>
+            <span>🌸 ${d.plus_cnt} · 🍂 ${d.minus_cnt} · 🌧 ${d.quarrel_cnt}</span>
+          </div>
+          <div style="font-size:13px; color:var(--muted); font-weight:700">
+            ${p.partner_a_name}: <b style="color:var(--ink)">${fmtScore(d.score_a)}</b> ·
+            ${p.partner_b_name}: <b style="color:var(--ink)">${fmtScore(d.score_b)}</b>
+          </div>
+        </div>
+      `).join("");
+
+      box.innerHTML = `
+        <div class="sec-label">Календарь настроения за ${state.month} (нажми на день)</div>
+        <div class="cal-grid">${gridHtml}</div>
+        ${listCards || '<div style="color:var(--muted); text-align:center">В этом месяце ещё не было отмеченных дней</div>'}
+      `;
+    }
+
+    window.selectCalendarDay = (iso) => {
+      selectedDayFilter = selectedDayFilter === iso ? null : iso;
+      document.querySelector('[data-tab="actions"]').click();
+      renderMarks();
+    };
+
+    function renderMonthTab() {
+      const p = state.pair;
+      const ms = state.month_summary || {};
+      const box = document.getElementById("viewMonth");
+      const mScoreA = Number(ms.month_score_a || 0);
+      const mScoreB = Number(ms.month_score_b || 0);
+      const total = mScoreA + mScoreB;
+      let summaryText = "Спокойный и тёплый месяц — продолжайте беречь друг друга 🌿";
+      if (total >= 20) summaryText = "💖 Месяц полон нежности и заботы! Отличная копилка тёплых воспоминаний.";
+      else if (total < 0) summaryText = "🕯 В этом месяце накопились обидки и ссоры — самое время устроить тёплый разговор за чаем.";
+      box.innerHTML = `
+        <div class="entry-card" style="background:#fffaf3">
+          <h3 class="handwritten" style="margin:0 0 8px; font-size:28px">💌 Итог страницы за ${state.month}</h3>
+          <p style="margin:6px 0">${p.partner_a_name}: <b>${fmtScore(mScoreA)}</b> баллов</p>
+          <p style="margin:6px 0">${p.partner_b_name}: <b>${fmtScore(mScoreB)}</b> баллов</p>
+          <p style="margin:6px 0">Тёплых моментов: <b>+${ms.total_plus_pts || 0}</b> · Обидок: <b>−${ms.total_minus_pts || 0}</b> · Ссор: <b>${ms.quarrel_events || 0}</b></p>
+          <div class="note-banner" style="margin:12px 0 0">${summaryText}</div>
+        </div>
+      `;
+    }
+
+    function openActionModal(kind, actionObj = null) {
+      const p = state.pair;
+      currentKind = kind;
+      editingActionId = actionObj ? actionObj.id : null;
+      const author = document.getElementById("authorSelect").value;
+      const defaultTarget = author === "A" ? "B" : "A";
+      const sel = document.getElementById("inTargetSide");
+      sel.innerHTML = `
+        <option value="A">${p.partner_a_name}</option>
+        <option value="B">${p.partner_b_name}</option>
+      `;
+      sel.value = actionObj ? actionObj.target_side : defaultTarget;
+      document.getElementById("modalActionTitle").textContent = actionObj ? "Редактировать запись" : "Новая запись в дневник";
+      document.getElementById("inText").value = actionObj ? actionObj.text : "";
+      document.getElementById("inPoints").value = actionObj ? actionObj.unit_points : (kind === "quarrel" ? p.quarrel_points : 1);
+      document.getElementById("inRepeat").value = actionObj ? actionObj.repeat_count : 1;
+      document.getElementById("inDate").value = actionObj ? actionObj.occurred_date : todayStr();
+      document.getElementById("actionModal").style.display = "flex";
+    }
+
+    window.openEditAct = (id) => {
+      const a = state.actions.find(x => x.id === id);
+      if (a) openActionModal(a.kind, a);
+    };
+
+    window.repeatAct = async (id) => {
+      await api(`/api/pair/${encodeURIComponent(pairCode)}/actions/${id}/repeat?count=1`, { method: "POST" });
+      await loadState();
+    };
+
+    window.delAct = async (id) => {
+      if (!confirm("Убрать эту запись из дневника?")) return;
+      await api(`/api/pair/${encodeURIComponent(pairCode)}/actions/${id}`, { method: "DELETE" });
+      await loadState();
+    };
+
+    document.getElementById("cardA").onclick = () => {
+      document.getElementById("authorSelect").value = "A";
+      render();
+    };
+    document.getElementById("cardB").onclick = () => {
+      document.getElementById("authorSelect").value = "B";
+      render();
+    };
+    document.getElementById("authorSelect").onchange = render;
+
+    document.getElementById("btnAddPlus").onclick = () => openActionModal("plus");
+    document.getElementById("btnAddMinus").onclick = () => openActionModal("minus");
+    document.getElementById("btnAddQuarrel").onclick = () => openActionModal("quarrel");
+    document.getElementById("btnAddQuick").onclick = async () => {
+      const p = state.pair;
+      const author = document.getElementById("authorSelect").value;
+      const target = author === "A" ? "B" : "A";
+      await api(`/api/pair/${encodeURIComponent(pairCode)}/actions`, {
+        method: "POST",
+        body: JSON.stringify({
+          author_side: author,
+          target_side: target,
+          kind: "minus",
+          text: p.quick_text,
+          unit_points: p.quick_points,
+          repeat_count: 1,
+          occurred_date: todayStr()
+        })
+      });
+      await loadState();
+    };
+
+    document.getElementById("btnCancelAction").onclick = () => {
+      document.getElementById("actionModal").style.display = "none";
+    };
+
+    document.getElementById("btnSaveAction").onclick = async () => {
+      const text = document.getElementById("inText").value.trim();
+      if (!text) return alert("Напишите пару слов о поступке");
+      const payload = {
+        author_side: document.getElementById("authorSelect").value,
+        target_side: document.getElementById("inTargetSide").value,
+        kind: currentKind,
+        text,
+        unit_points: Number(document.getElementById("inPoints").value || 1),
+        repeat_count: Number(document.getElementById("inRepeat").value || 1),
+        occurred_date: document.getElementById("inDate").value || todayStr()
+      };
+      if (editingActionId) {
+        await api(`/api/pair/${encodeURIComponent(pairCode)}/actions/${editingActionId}`, {
+          method: "PATCH",
+          body: JSON.stringify(payload)
+        });
+      } else {
+        await api(`/api/pair/${encodeURIComponent(pairCode)}/actions`, {
+          method: "POST",
+          body: JSON.stringify(payload)
+        });
+      }
+      document.getElementById("actionModal").style.display = "none";
+      await loadState();
+    };
+
+    document.getElementById("btnRenameAll").onclick = () => {
+      const p = state.pair;
+      document.getElementById("renTitle").value = p.app_title;
+      document.getElementById("renSubtitle").value = p.app_subtitle;
+      document.getElementById("renStatus").value = p.status_text;
+      document.getElementById("renNameA").value = p.partner_a_name;
+      document.getElementById("renNameB").value = p.partner_b_name;
+      document.getElementById("renPlus").value = p.label_plus;
+      document.getElementById("renMinus").value = p.label_minus;
+      document.getElementById("renQuarrel").value = p.label_quarrel;
+      document.getElementById("renQuarrelPts").value = p.quarrel_points;
+      document.getElementById("renQuick").value = p.label_quick;
+      document.getElementById("renQuickText").value = p.quick_text;
+      document.getElementById("renQuickPts").value = p.quick_points;
+      document.getElementById("renameModal").style.display = "flex";
+    };
+
+    document.getElementById("btnCancelRename").onclick = () => {
+      document.getElementById("renameModal").style.display = "none";
+    };
+
+    document.getElementById("btnSaveRename").onclick = async () => {
+      const body = {
+        app_title: document.getElementById("renTitle").value.trim(),
+        app_subtitle: document.getElementById("renSubtitle").value.trim(),
+        status_text: document.getElementById("renStatus").value.trim(),
+        partner_a_name: document.getElementById("renNameA").value.trim(),
+        partner_b_name: document.getElementById("renNameB").value.trim(),
+        label_plus: document.getElementById("renPlus").value.trim(),
+        label_minus: document.getElementById("renMinus").value.trim(),
+        label_quarrel: document.getElementById("renQuarrel").value.trim(),
+        quarrel_points: Number(document.getElementById("renQuarrelPts").value || 20),
+        label_quick: document.getElementById("renQuick").value.trim(),
+        quick_text: document.getElementById("renQuickText").value.trim(),
+        quick_points: Number(document.getElementById("renQuickPts").value || 5)
+      };
+      await api(`/api/pair/${encodeURIComponent(pairCode)}/settings`, {
+        method: "PATCH",
+        body: JSON.stringify(body)
+      });
+      document.getElementById("renameModal").style.display = "none";
+      await loadState();
+    };
+
+    document.getElementById("btnPairCode").onclick = async () => {
+      const next = prompt("Введите общий секретный код пары (одинаковый на обоих телефонах):", pairCode);
+      if (next && next.trim()) {
+        pairCode = next.trim().toLowerCase();
+        localStorage.setItem("couple_pair_code", pairCode);
+        document.getElementById("uiPairCode").textContent = pairCode;
+        await loadState();
+      }
+    };
+
+    document.querySelectorAll(".tab-item").forEach(btn => {
+      btn.onclick = () => {
+        document.querySelectorAll(".tab-item").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        const t = btn.dataset.tab;
+        document.getElementById("viewActions").style.display = t === "actions" ? "block" : "none";
+        document.getElementById("viewDays").style.display = t === "days" ? "block" : "none";
+        document.getElementById("viewMonth").style.display = t === "month" ? "block" : "none";
+      };
+    });
+
+    document.getElementById("filterTarget").onchange = renderMarks;
+    document.getElementById("filterKind").onchange = renderMarks;
+    document.getElementById("btnClearDayFilter").onclick = () => {
+      selectedDayFilter = null;
+      renderMarks();
+    };
+    document.getElementById("monthPicker").onchange = loadState;
+    document.getElementById("btnRefresh").onclick = loadState;
+
+    loadState();
+  </script>
+</body>
+</html>
